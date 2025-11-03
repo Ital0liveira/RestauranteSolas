@@ -164,6 +164,9 @@ function CheckpadCard({ checkpad, ordersIndex }: { checkpad: Checkpad, ordersInd
               ) : (
                 <div className="text-gray-500">-</div>
               )}
+              {attendantName && (
+                <div className="text-xs text-gray-500">Atendente: {attendantName}</div>
+              )}
               {comandaIdentifier && (
                 <div className="text-xs text-gray-500">Comanda: {comandaIdentifier}</div>
               )}
@@ -230,10 +233,6 @@ export default function HomePage() {
 
   const [comandaFilters, setComandaFilters] = useState({
     attentionOnly: false,
-    minMinutes: '',
-    maxMinutes: '',
-    minValue: '',
-    maxValue: '',
   });
 
   const ui = useAppSelector(s => s.ui);
@@ -263,28 +262,6 @@ export default function HomePage() {
       });
     }
 
-    const minMin = comandaFilters.minMinutes ? Number(comandaFilters.minMinutes) : null;
-    const maxMin = comandaFilters.maxMinutes ? Number(comandaFilters.maxMinutes) : null;
-    const minVal = comandaFilters.minValue ? Number(comandaFilters.minValue) : null;
-    const maxVal = comandaFilters.maxValue ? Number(comandaFilters.maxValue) : null;
-
-    if (minMin != null || maxMin != null) {
-      list = list.filter(o => {
-        const m = minutesBetween(o.opened);
-        if (minMin != null && m < minMin) return false;
-        if (maxMin != null && m > maxMin) return false;
-        return true;
-      });
-    }
-
-    if (minVal != null || maxVal != null) {
-      list = list.filter(o => {
-        const v = o.subtotal ?? 0;
-        if (minVal != null && v < minVal) return false;
-        if (maxVal != null && v > maxVal) return false;
-        return true;
-      });
-    }
     return list;
   }, [filters.searchQuery, comandaFilters, ui.orderOverrides, allOrders]);
 
@@ -369,40 +346,6 @@ export default function HomePage() {
                 />
                 Atenção (15+ min)
               </label>
-
-              <div className="flex items-center gap-1 text-sm">
-                <span className="text-gray-600">Tempo (min):</span>
-                <input
-                  className="w-20 px-2 py-1.5 rounded-md border bg-white text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300"
-                  placeholder="min"
-                  value={comandaFilters.minMinutes}
-                  onChange={(e) => { setPage(1); setComandaFilters(v => ({ ...v, minMinutes: e.target.value.replace(/[^0-9]/g,'') })); }}
-                />
-                <span className="text-gray-500">—</span>
-                <input
-                  className="w-20 px-2 py-1.5 rounded-md border bg-white text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300"
-                  placeholder="max"
-                  value={comandaFilters.maxMinutes}
-                  onChange={(e) => { setPage(1); setComandaFilters(v => ({ ...v, maxMinutes: e.target.value.replace(/[^0-9]/g,'') })); }}
-                />
-              </div>
-
-              <div className="flex items-center gap-1 text-sm">
-                <span className="text-gray-600">Valor:</span>
-                <input
-                  className="w-24 px-2 py-1.5 rounded-md border bg-white text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300"
-                  placeholder="min"
-                  value={comandaFilters.minValue}
-                  onChange={(e) => { setPage(1); setComandaFilters(v => ({ ...v, minValue: e.target.value.replace(/[^0-9]/g,'') })); }}
-                />
-                <span className="text-gray-500">—</span>
-                <input
-                  className="w-24 px-2 py-1.5 rounded-md border bg-white text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300"
-                  placeholder="max"
-                  value={comandaFilters.maxValue}
-                  onChange={(e) => { setPage(1); setComandaFilters(v => ({ ...v, maxValue: e.target.value.replace(/[^0-9]/g,'') })); }}
-                />
-              </div>
             </div>
           )}
 

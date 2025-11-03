@@ -13,7 +13,7 @@ interface UiState {
   lastActivatedCheckpadId: number | null;
   highlightUntilTs: number | null;
   comandaDetails: { isOpen: boolean; orderId: number | null };
-  orderOverrides: Record<number, { checkpadId?: number | null }>; // by orderId
+  orderOverrides: Record<number, { checkpadId?: number | null }>;
 }
 
 const initialState: UiState = {

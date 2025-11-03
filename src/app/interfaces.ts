@@ -1,4 +1,3 @@
-//Área
 export interface Area {
     id : number;
     name: string;
@@ -6,7 +5,6 @@ export interface Area {
     maxIdleTimeEnabled: number
 }
 
-//Checkpad
 export interface Checkpad{
     id: number;
     hash: string;
@@ -22,7 +20,6 @@ export interface Checkpad{
     numberOfCustomers: number | null;  
 }
 
-//Comanda
 export interface OrderSheet{
     id: number;
     author:{
